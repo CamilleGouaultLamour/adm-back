@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Utilisateur {
+  id       String @id @default(uuid())
+  email    String @unique
+  password String
+
+  promotions Promotion[]
+}
+
+model Promotion {
+  id            String      @id @default(uuid())
+  nom           String
+  idUtilisateur String
+  utilisateur   Utilisateur @relation(fields: [idUtilisateur], references: [id])
+
+  semestres Semestre[]
+}
+
+model Semestre {
+  id          String    @id @default(uuid())
+  numero      Int
+  idPromotion String
+  promotion   Promotion @relation(fields: [idPromotion], references: [id])
+
+  periodes Periode[]
+}
+
+model Periode {
+  id         String   @id @default(uuid())
+  numero     Int
+  dateDebut  DateTime
+  dateFin    DateTime
+  idSemestre String
+  semestre   Semestre @relation(fields: [idSemestre], references: [id])
+
+  forums Forum[]
+}
+
+model Forum {
+  id               String  @id @default(uuid())
+  resume           String
+  nomUE            String
+  emailResponsable String
+  idPeriode        String
+  periode          Periode @relation(fields: [idPeriode], references: [id])
+
+  posts Post[]
+}
+
+model Post {
+  id           String   @id @default(uuid())
+  dateCreation DateTime
+  contenu      String
+  nbUpvotes    Int
+  nbDownvotes  Int
+  idForum      String
+  forum        Forum    @relation(fields: [idForum], references: [id])
+}
