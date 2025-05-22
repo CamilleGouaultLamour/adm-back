@@ -26,7 +26,21 @@ docker compose up [-d]
 ```
 ---
 
-### 3. Importation du schéma prisma
+### 3. Gérez les accès à la base de données
+
+**Accordez les privilèges nécessaires à l'utilisateur sur la base de données.**
+
+```shell
+docker exec -it adm-mysql mysql -u root -p
+# Entrez le mot de passe root
+```
+```sql
+GRANT CREATE, DROP ON *.* TO 'ton_utilisateur'@'%';
+FLUSH PRIVILEGES;
+```
+---
+
+### 4. Importation du schéma prisma
 
 **Procédez à la création des tables dans votre base de données avec Prisma.**
 
