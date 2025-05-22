@@ -18,11 +18,10 @@
 
 ### 2. Lancement de la base de données
 
-**Lancez le conteneur docker se situant dans le répertoire `db/`.**
+**Lancez le conteneur docker se situant à la racine du projet.**
 
 ```
-cd db
-docker compose up [-d]
+docker compose up -d
 ```
 ---
 
