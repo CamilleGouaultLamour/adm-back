@@ -4,6 +4,7 @@ import cors from 'cors';
 
 import forumRoute from "./routes/forum.route";
 import promotionRoute from './routes/promotion.route';
+import postRoute from './routes/post.route';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 // app.use('/api/users', userRoutes);
 app.use(forumRoute)
 app.use(promotionRoute)
+app.use(postRoute)
 
 // Middleware de gestion d’erreurs (à ajouter éventuellement)
 // app.use(errorHandler);
