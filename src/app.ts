@@ -2,7 +2,8 @@ import express from 'express';
 import morgan from 'morgan';
 import cors from 'cors';
 
-import emptyRoute from "./routes/empty.route";
+import forumRoute from "./routes/forum.route";
+import promotionRoute from './routes/promotion.route';
 
 const app = express();
 
@@ -13,7 +14,8 @@ app.use(express.json());
 
 // Exemple de montage de routes
 // app.use('/api/users', userRoutes);
-app.use(emptyRoute) // TODO : retirer lors de l’ajout de vraies routes
+app.use(forumRoute)
+app.use(promotionRoute)
 
 // Middleware de gestion d’erreurs (à ajouter éventuellement)
 // app.use(errorHandler);
