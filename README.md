@@ -44,6 +44,7 @@ FLUSH PRIVILEGES;
 **Procédez à la création des tables dans votre base de données avec Prisma.**
 
 ```
+npm i
 npx prisma migrate dev --name init
 npx prisma generate
 ```

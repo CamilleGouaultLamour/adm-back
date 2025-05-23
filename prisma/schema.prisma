@@ -64,7 +64,7 @@ model Forum {
 model Post {
   id           String   @id @default(uuid())
   dateCreation DateTime
-  contenu      String
+  contenu      String @db.TinyText
   nbUpvotes    Int
   nbDownvotes  Int
   idForum      String

@@ -1,85 +1,109 @@
 // prisma/seed.ts
 
 import { PrismaClient } from '@prisma/client';
-import { addDays } from 'date-fns';
 
 const ueBySemestre: Record<number, string[]> = {
   1: [
-    "FIL-A1-UE01-N - Mathématiques de base: méthodes et outils",
-    "FIL-A1-UE02-N - Mathématiques discrètes",
-    "FIL-A1-UE03-N - Compréhension du travail et des entreprises",
-    "FIL-A1-UE04-N - Anglais (S1)",
-    "FIL-A1-UE05-N - Entreprise (S1)",
-    "FIL-A1-UE06-N - Conférences et témoignages (S1)",
-    "FIL-A1-UE07-N - Conception logicielle",
-    "FIL-A1-UE08-N - IHM",
-    "FIL-A1-UE09-N - Architectures distribuées",
-    "FIL-A1-UE0-N - Générique",
-    "FIL-A1-UE10-N - APSA (S1)",
+    "Mathématiques de base: méthodes et outils",
+    "Mathématiques discrètes",
+    "Compréhension du travail et des entreprises",
+    "Anglais (S1)",
+    "Entreprise (S1)",
+    "Conférences et témoignages (S1)",
+    "Conception logicielle",
+    "IHM",
+    "Architectures distribuées",
+    "Générique",
+    "APSA (S1)",
   ],
   2: [
-    "FIL-A1-UE11-N - Anglais (S2)",
-    "FIL-A1-UE12-N - Entreprise (S2)",
-    "FIL-A1-UE13-N - Gestion des hommes et des entreprises",
-    "FIL-A1-UE14-N - Méthodes numériques",
-    "FIL-A1-UE15-N - Conférences et témoignages (S2)",
-    "FIL-A1-UE16-N - Qualité logicielle et méthodes agiles",
-    "FIL-A1-UE17-N - Graphes et algorithmiques",
-    "FIL-A1-UE18-N - Programmation avancée",
-    "FIL-A1-UE19-N - Projet agile",
-    "FIL-A1-UE20-N - APSA (S2)",
+    "Anglais (S2)",
+    "Entreprise (S2)",
+    "Gestion des hommes et des entreprises",
+    "Méthodes numériques",
+    "Conférences et témoignages (S2)",
+    "Qualité logicielle et méthodes agiles",
+    "Graphes et algorithmiques",
+    "Programmation avancée",
+    "Projet agile",
+    "APSA (S2)",
   ],
   3: [
-    "FIL-A2-UE01-N - Probabilités et Statistiques",
-    "FIL-A2-UE02-N - Applis mobiles",
-    "FIL-A2-UE03-N - Langages de programmation",
-    "FIL-A2-UE04-N - Méthodes formelles",
-    "FIL-A2-UE05-N - Mécanismes sociaux de la décision",
-    "FIL-A2-UE06-N - Dynamique des organisations",
-    "FIL-A2-UE07-N - APSA (S3)",
-    "FIL-A2-UE08-N - Anglais (S3)",
-    "FIL-A2-UE09-N - Entreprise (S3)",
-    "FIL-A2-UE0-N - Générique",
-    "FIL-A2-UE10-N - Conférences et témoignages (S3)",
+    "Probabilités et Statistiques",
+    "Applis mobiles",
+    "Langages de programmation",
+    "Méthodes formelles",
+    "Mécanismes sociaux de la décision",
+    "Dynamique des organisations",
+    "APSA (S3)",
+    "Anglais (S3)",
+    "Entreprise (S3)",
+    "Générique",
+    "Conférences et témoignages (S3)",
   ],
   4: [
-    "FIL-A2-UE11-N - Modélisations des systèmes physiques",
-    "FIL-A2-UE12-N - Projet startups",
-    "FIL-A2-UE13-N - Gfx",
-    "FIL-A2-UE14-N - Web dev",
-    "FIL-A2-UE15-N - DevOps",
-    "FIL-A2-UE16-N - Systèmes d'exploitation",
-    "FIL-A2-UE17-N - Pilotage des organisations",
-    "FIL-A2-UE18-N - APSA (S4)",
-    "FIL-A2-UE19-N - Anglais (S4)",
-    "FIL-A2-UE20-N - Entreprise (S4)",
-    "FIL-A2-UE21-N - Conférences et témoignages (S4)",
+    "Modélisations des systèmes physiques",
+    "Projet startups",
+    "Gfx",
+    "Web dev",
+    "DevOps",
+    "Systèmes d'exploitation",
+    "Pilotage des organisations",
+    "APSA (S4)",
+    "Anglais (S4)",
+    "Entreprise (S4)",
+    "Conférences et témoignages (S4)",
   ],
   5: [
-    "FIL-A3-UE01-N - Ingénierie des langages",
-    "FIL-A3-UE02-N - Sensibilisation à la recherche",
-    "FIL-A3-UE03-N - Apprentissage automatique",
-    "FIL-A3-UE04-N - Projet front-back",
-    "FIL-A3-UE05-N - Clients légers",
-    "FIL-A3-UE06-N - RX",
-    "FIL-A3-UE07-N - Interactions collaboratives",
-    "FIL-A3-UE08-N - UXDevOps",
-    "FIL-A3-UE09-N - Infrastructure Cloud",
-    "FIL-A3-UE10-N - BigData",
-    "FIL-A3-UE11-N - IoT et énergie",
-    "FIL-A3-UE12-N - Enjeux économiques, juridiques et sociaux du numérique",
-    "FIL-A3-UE13-N - Ergonomie cognitive",
-    "FIL-A3-UE14-N - Stratégies numériques des organisations",
-    "FIL-A3-UE15-N - APSA (S5)",
-    "FIL-A3-UE16-N - Anglais (S5)",
-    "FIL-A3-UE17-N - Entreprise (S5)",
-    "FIL-A3-UE18-N - Conférences et témoignages (S5)",
+    "Ingénierie des langages",
+    "Sensibilisation à la recherche",
+    "Apprentissage automatique",
+    "Projet front-back",
+    "Clients légers",
+    "RX",
+    "Interactions collaboratives",
+    "UXDevOps",
+    "Infrastructure Cloud",
+    "BigData",
+    "IoT et énergie",
+    "Enjeux économiques, juridiques et sociaux du numérique",
+    "Ergonomie cognitive",
+    "Stratégies numériques des organisations",
+    "APSA (S5)",
+    "Anglais (S5)",
+    "Entreprise (S5)",
+    "Conférences et témoignages (S5)",
   ],
   6: [],
 };
 
 const prenoms = ["Alice", "Bob", "Claire", "David", "Emma", "François"];
 const noms = ["Dupont", "Martin", "Lemoine", "Durand", "Bernard", "Petit"];
+
+const contenusPosts = [
+  "Excellente UE, rien à dire.",
+  "Trop dense pour moi.",
+  "Pas convaincu par le contenu.",
+  "Utile, mais j’aurais aimé plus d’exemples.",
+  "J’ai kiffé le projet, c’était fun et formateur !",
+  "Ça mériterait une meilleure organisation.",
+  "On revoit ça en TD ? Je suis perdu.",
+  "CM trop théorique, dommage.",
+
+  "Le prof explique bien, mais je trouve que les supports de cours manquent d’exemples concrets. Ça rend la compréhension un peu plus difficile.",
+  "L’UE d’IHM m’a vraiment ouvert les yeux sur la manière de penser une interface. On sous-estime trop souvent l’impact de l’ergonomie.",
+  "Les TP en DevOps sont bien faits, mais trop courts. On a à peine le temps de finir qu’on passe déjà à un autre sujet.",
+  "Je suis mitigé sur cette UE. Les thématiques sont intéressantes, mais on sent que tout n’est pas encore bien rodé dans l’organisation.",
+  "Je recommande à tout le monde de lire les documents de Claire, elle a bien synthétisé les idées clés du chapitre 4 !",
+
+  "J’ai trouvé l’UE sur la programmation avancée très formatrice. On sort clairement de notre zone de confort, mais on voit tout de suite l’application concrète dans nos projets. Même si le rythme est intense, ça vaut le coup.",
+  "Je n’étais pas sûr de l’intérêt du cours sur les mécanismes sociaux au début, mais avec les exemples de cas concrets en entreprise, c’est devenu plus parlant. Ce serait encore mieux si on avait plus de temps pour débattre en classe.",
+  "La gestion de projet agile était un vrai défi. Travailler en groupe n’est pas toujours simple, surtout quand les niveaux sont hétérogènes, mais ça reflète bien le travail en entreprise. Mention spéciale au prof pour sa disponibilité.",
+  "Je pense que cette UE gagnerait à être scindée en deux. Il y a trop de notions différentes abordées en un seul bloc, et à la fin du semestre, on a du mal à savoir ce qu’on a vraiment retenu. La charge cognitive est trop élevée.",
+  "Certains CM ne sont pas très interactifs, on passe plus de temps à recopier les slides qu’à réfléchir. Une inversion du modèle (flipped classroom ?) pourrait rendre les choses plus vivantes.",
+  "Je suis bluffé par le cours de cloud computing. Les labs sont super bien pensés, et j’ai pu réutiliser certains scripts dans mes projets persos. C’est rare de pouvoir faire ce lien aussi directement.",
+];
+
 
 
 
@@ -151,15 +175,19 @@ for (const promotion of promotions) {
               idPeriode: periode.id,
             },
           });
-          await prisma.post.create({
-            data: {
-              contenu: `Bienvenue dans le forum de l'UE "${nomUE}" (Période ${periode.numero})`,
-              dateCreation: new Date(),
-              nbUpvotes: Math.floor(Math.random() * 10),
-              nbDownvotes: Math.floor(Math.random() * 3),
-              idForum: forum.id,
-            },
-          });
+          const nbPosts = Math.floor(Math.random() * 11) + 20;
+          for (let i = 0; i < nbPosts; i++) {
+            const contenu = contenusPosts[Math.floor(Math.random() * contenusPosts.length)];
+            await prisma.post.create({
+              data: {
+                contenu,
+                dateCreation: new Date(),
+                nbUpvotes: Math.floor(Math.random() * 15),
+                nbDownvotes: Math.floor(Math.random() * 5),
+                idForum: forum.id,
+              },
+            });
+          }
         }
       }
     }
