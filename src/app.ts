@@ -1,10 +1,12 @@
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import express from 'express';
 import morgan from 'morgan';
-import cors from 'cors';
 
+import authRoute from "./routes/auth.route";
 import forumRoute from "./routes/forum.route";
-import promotionRoute from './routes/promotion.route';
 import postRoute from './routes/post.route';
+import promotionRoute from './routes/promotion.route';
 
 const app = express();
 
@@ -12,12 +14,13 @@ const app = express();
 app.use(cors());
 app.use(morgan('dev'));
 app.use(express.json());
+app.use(cookieParser());
 
 // Exemple de montage de routes
-// app.use('/api/users', userRoutes);
+app.use(authRoute)
 app.use(forumRoute)
-app.use(promotionRoute)
 app.use(postRoute)
+app.use(promotionRoute)
 
 // Middleware de gestion d’erreurs (à ajouter éventuellement)
 // app.use(errorHandler);
