@@ -20,6 +20,9 @@ export function initSocket(server: HTTPServer) {
 
         // Handle custom events
     });
+}
 
-
+export function getIO(): SocketIOServer {
+    if (!io) throw new Error("Socket.io not initialized!");
+    return io;
 }

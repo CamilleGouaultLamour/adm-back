@@ -17,4 +17,19 @@ export class PostService {
             },
         });
     }
+
+    async createPost(contenu: string, idForum: string) {
+    return await this.prisma.post.create({
+      data: {
+        contenu,
+        idForum,
+        dateCreation: new Date(),
+        nbUpvotes: 0,
+        nbDownvotes: 0,
+      },
+    })
+  }
 }
+
+
+
