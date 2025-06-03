@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import { PostService } from '../services/post.service';
-import { getIO } from '../socket';
 
 export const findAllByIdForum = async (req: Request, res: Response) => {
 
@@ -31,9 +30,7 @@ export const handleCreatePost = async (req: Request, res: Response): Promise<voi
     }
 
     try {
-        const post = await postService.createPost(content, idForum)
-        const io = getIO();
-        io.emit('new_post', post);
+        const post = await postService.createPost(content, idForum);
 
         res.status(201).json(post)
     } catch (error) {
