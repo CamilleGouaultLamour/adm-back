@@ -4,6 +4,6 @@ import { findAllByIdForum, handleCreatePost } from '../controllers/post.controll
 const router = Router();
 
 router.get('/post/forum/:id', findAllByIdForum);
-router.post('/post/forum', handleCreatePost);
+router.post('/post/', handleCreatePost);
 
 export default router;
