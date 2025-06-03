@@ -15,4 +15,12 @@ export class ForumService {
             },
         });
     }
+
+    async deleteById(idForum: string) {
+        return this.prisma.forum.delete({
+            where: {
+                id: idForum
+            },
+        });
+    }
 }
