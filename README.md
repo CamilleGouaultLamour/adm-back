@@ -34,7 +34,7 @@ docker exec -it adm-mysql mysql -u root -p
 # Entrez le mot de passe root
 ```
 ```sql
-GRANT CREATE, DROP ON *.* TO 'ton_utilisateur'@'%';
+GRANT ALL PRIVILEGES ON . TO 'ton_utilisateur'@'%' WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 ```
 ---
