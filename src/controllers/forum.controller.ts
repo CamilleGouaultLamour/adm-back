@@ -31,3 +31,38 @@ export const deleteById = async (req: Request, res: Response) => {
         res.status(500).json({ message: 'Internal server error' });
     }
 };
+
+export const findAll = async (req: Request, res: Response) => {
+
+    const forumService = new ForumService();
+
+    try {
+        const forums = await forumService.findAll();
+        res.status(200).json(forums);
+    } catch (error) {
+        console.error('Error fetching all forums:', error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
+}
+
+export const addMany = async (req: Request, res: Response) => {
+
+    const forumService = new ForumService();
+
+        const { idPeriode, rows } = req.body;
+
+        for (const row of rows) {
+            if (!row.pedagogicalResponsible || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.pedagogicalResponsible)) {
+                res.status(400).json({message: 'Invalid email format'});
+                return
+            }
+        }
+
+        try {
+            const createdForums = await forumService.createMany({ idPeriode, rows });
+            res.status(201).json(createdForums);
+        } catch (error) {
+            console.error('Error creating forums:', error);
+            res.status(500).json({ message: 'Internal server error' });
+        }
+}
