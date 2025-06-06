@@ -1,6 +1,8 @@
 import { Server as HTTPServer } from 'http';
 import { Server as SocketIOServer, Socket } from 'socket.io';
 import { Post } from './data/post';
+import { vote } from './services/vote.service';
+import { Vote } from './data/vote';
 
 let io: SocketIOServer;
 let isFrozen = false;
@@ -16,7 +18,13 @@ export function initSocket(server: HTTPServer) {
 
         console.log(`🟢 Client connecté : ${socket.id}`);
 
-        socket.on('new_post', (params : {newPost: Post, idSender : string}) => {
+        // Handle disconnect
+        socket.on('disconnect', () => {
+            console.log(`🔴 Client déconnecté : ${socket.id}`);
+        });
+
+        // Handle custom events
+        socket.on('new_post', (params : {newPost: Post, idSender: string}) => {
             console.log(`🟢 Nouveau post reçu de ${params.idSender} (socket: ${socket.id})`);
             io.emit('new_post_', {
                 newPost: params.newPost,
@@ -24,12 +32,12 @@ export function initSocket(server: HTTPServer) {
             });
         });
 
-        // Handle disconnect
-        socket.on('disconnect', () => {
-            console.log(`🔴 Client déconnecté : ${socket.id}`);
+        socket.on("update_vote", async (params: Vote) => {
+            console.log(`🟢 Mise à jour du vote sur le post avec l'id ${params.postId} (socket: ${socket.id})`);
+            const result = await vote({ postId: params.postId, vote: params.vote, previousVote: params.previousVote });
+            io.emit("update_vote_", result);        
         });
 
-        // Handle custom events
         socket.on('getBlockState', () => {
             console.log(`🔄 Client demande l'état du blocage : ${socket.id}`);
             console.log(`Blocage actuel : ${isFrozen}`);
