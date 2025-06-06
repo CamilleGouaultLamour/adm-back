@@ -23,4 +23,20 @@ export class ForumService {
             },
         });
     }
+
+    async findAll() {
+        return this.prisma.forum.findMany();
+    }
+
+    async createMany(param: { idPeriode: string; rows: { ue: string; pedagogicalResponsible: string }[] }) {
+        const data = param.rows.map(row => ({
+            idPeriode: param.idPeriode,
+            resume: '',
+            nomUE: row.ue,
+            emailResponsable: row.pedagogicalResponsible
+        }));
+        return this.prisma.forum.createMany({
+            data
+        });
+    }
 }
