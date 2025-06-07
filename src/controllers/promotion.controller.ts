@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { PromotionService } from "../services/periode.service";
+import { PromotionService } from "../services/promotion.service";
 
 export const findMany = async (req: Request, res: Response) => {
 
