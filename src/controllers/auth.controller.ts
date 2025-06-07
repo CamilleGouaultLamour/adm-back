@@ -18,7 +18,11 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     res.status(200).json({ message: 'Authentification réussie' });
   } catch (error: any) {
     const message = error.message || 'Erreur serveur';
-    const code = (message === 'Mot de passe incorrect' || message === 'Aucun utilisateur trouvé') ? 401 : 500;
+    const code =
+      message === 'Mot de passe incorrect' ||
+      message === 'Aucun utilisateur trouvé'
+        ? 401
+        : 500;
     res.status(code).json({ message });
   }
 };

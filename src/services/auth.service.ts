@@ -1,9 +1,8 @@
-import {PrismaClient} from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
 export class AuthService {
-
   private prisma: PrismaClient;
 
   constructor() {
@@ -22,10 +21,8 @@ export class AuthService {
       throw new Error('Mot de passe incorrect');
     }
 
-    return jwt.sign(
-      {id: user.id, role: 'admin'},
-      process.env.JWT_SECRET!,
-      {expiresIn: '1h'}
-    );
+    return jwt.sign({ id: user.id, role: 'admin' }, process.env.JWT_SECRET!, {
+      expiresIn: '1h',
+    });
   }
 }

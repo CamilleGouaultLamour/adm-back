@@ -3,7 +3,9 @@
     "dev": "nodemon --watch src -e js,ts,json --exec \"ts-node src/index.ts\"",
     "build": "tsup src/index.ts --format cjs --clean",
     "start": "node dist/index.js",
-    "seed": "ts-node prisma/seed.ts"
+    "seed": "ts-node prisma/seed.ts",
+    "format:check": "prettier --check .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
@@ -16,6 +18,7 @@
     "@types/node": "^22.15.21",
     "@types/socket.io": "^3.0.1",
     "nodemon": "^3.1.10",
+    "prettier": "^3.5.3",
     "prisma": "^6.8.2",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",

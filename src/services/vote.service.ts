@@ -1,27 +1,23 @@
-import { PrismaClient } from "@prisma/client";
-import { Vote } from "../data/vote";
+import { PrismaClient } from '@prisma/client';
+import { Vote } from '../data/vote';
 
 const prisma = new PrismaClient();
 
-export async function vote({
-  postId,
-  vote,
-  previousVote,
-}: Vote) {
+export async function vote({ postId, vote, previousVote }: Vote) {
   let upDelta = 0;
   let downDelta = 0;
 
   // Remove previous vote
-  if (previousVote === "up") {
+  if (previousVote === 'up') {
     upDelta -= 1;
-  } else if (previousVote === "down") {
+  } else if (previousVote === 'down') {
     downDelta -= 1;
   }
 
   // Apply new vote
-  if (vote === "up") {
+  if (vote === 'up') {
     upDelta += 1;
-  } else if (vote === "down") {
+  } else if (vote === 'down') {
     downDelta += 1;
   }
 
@@ -44,6 +40,6 @@ export async function vote({
       nbDownVotes: updatedPost.nbDownvotes,
     };
   } catch (err) {
-    console.error("Erreur lors de la mise à jour du vote :", err);
+    console.error('Erreur lors de la mise à jour du vote :', err);
   }
 }

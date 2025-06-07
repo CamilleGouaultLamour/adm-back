@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import { login } from '../controllers/auth.controller';
-import {AuthenticatedRequest, authenticateJWT} from "../middlewares/auth.middleware";
+import {
+  AuthenticatedRequest,
+  authenticateJWT,
+} from '../middlewares/auth.middleware';
 
 const router = Router();
 

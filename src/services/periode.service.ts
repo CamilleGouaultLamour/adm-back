@@ -1,7 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from '@prisma/client';
 
 export class PeriodeService {
-
   private prisma: PrismaClient;
 
   constructor() {

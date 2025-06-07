@@ -1,5 +1,10 @@
 import { Router } from 'express';
-import {deleteById, findAll, findAllByIdPeriode, addMany } from '../controllers/forum.controller';
+import {
+  deleteById,
+  findAll,
+  findAllByIdPeriode,
+  addMany,
+} from '../controllers/forum.controller';
 
 const router = Router();
 
