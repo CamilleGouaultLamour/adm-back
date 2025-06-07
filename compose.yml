@@ -1,5 +1,4 @@
 services:
-
   adm-back:
     build:
       context: .
@@ -7,7 +6,7 @@ services:
     container_name: adm-back
     restart: always
     ports:
-      - "3001:3001"
+      - '3001:3001'
     volumes:
       - .:/app
     command: npm run dev
@@ -21,7 +20,7 @@ services:
     env_file:
       - .env
     ports:
-      - "3306:3306"
+      - '3306:3306'
     volumes:
       - db_data:/var/lib/mysql
 

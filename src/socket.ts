@@ -8,45 +8,55 @@ let io: SocketIOServer;
 let isFrozen = false;
 
 export function initSocket(server: HTTPServer) {
-    io = new SocketIOServer(server, {
-        cors: {
-            origin: '*',
-        },
+  io = new SocketIOServer(server, {
+    cors: {
+      origin: '*',
+    },
+  });
+
+  io.on('connect', (socket: Socket) => {
+    console.log(`🟢 Client connecté : ${socket.id}`);
+
+    // Handle disconnect
+    socket.on('disconnect', () => {
+      console.log(`🔴 Client déconnecté : ${socket.id}`);
     });
 
-    io.on('connect', (socket: Socket) => {
-
-        console.log(`🟢 Client connecté : ${socket.id}`);
-
-        // Handle disconnect
-        socket.on('disconnect', () => {
-            console.log(`🔴 Client déconnecté : ${socket.id}`);
-        });
-
-        // Handle custom events
-        socket.on('new_post', (params : {newPost: Post, idSender: string}) => {
-            console.log(`🟢 Nouveau post reçu de ${params.idSender} (socket: ${socket.id})`);
-            io.emit('new_post_', {
-                newPost: params.newPost,
-                idSender: params.idSender,
-            });
-        });
-
-        socket.on("update_vote", async (params: Vote) => {
-            console.log(`🟢 Mise à jour du vote sur le post avec l'id ${params.postId} (socket: ${socket.id})`);
-            const result = await vote({ postId: params.postId, vote: params.vote, previousVote: params.previousVote });
-            io.emit("update_vote_", result);        
-        });
-
-        socket.on('getBlockState', () => {
-            console.log(`🔄 Client demande l'état du blocage : ${socket.id}`);
-            console.log(`Blocage actuel : ${isFrozen}`);
-            socket.emit('getBlockState_', { blocked: isFrozen });
-        });
-
-        socket.on('toggleBlock', (params: { sourcePage: string, idSender: string }) => {
-            isFrozen = !isFrozen;
-            io.emit('toggleBlock_', {...params, blocked: isFrozen });
-        });
+    // Handle custom events
+    socket.on('new_post', (params: { newPost: Post; idSender: string }) => {
+      console.log(
+        `🟢 Nouveau post reçu de ${params.idSender} (socket: ${socket.id})`
+      );
+      io.emit('new_post_', {
+        newPost: params.newPost,
+        idSender: params.idSender,
+      });
     });
+
+    socket.on('update_vote', async (params: Vote) => {
+      console.log(
+        `🟢 Mise à jour du vote sur le post avec l'id ${params.postId} (socket: ${socket.id})`
+      );
+      const result = await vote({
+        postId: params.postId,
+        vote: params.vote,
+        previousVote: params.previousVote,
+      });
+      io.emit('update_vote_', result);
+    });
+
+    socket.on('getBlockState', () => {
+      console.log(`🔄 Client demande l'état du blocage : ${socket.id}`);
+      console.log(`Blocage actuel : ${isFrozen}`);
+      socket.emit('getBlockState_', { blocked: isFrozen });
+    });
+
+    socket.on(
+      'toggleBlock',
+      (params: { sourcePage: string; idSender: string }) => {
+        isFrozen = !isFrozen;
+        io.emit('toggleBlock_', { ...params, blocked: isFrozen });
+      }
+    );
+  });
 }

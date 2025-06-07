@@ -7,7 +7,11 @@ export interface AuthenticatedRequest extends Request {
   user?: any;
 }
 
-export function authenticateJWT(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+export function authenticateJWT(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+) {
   const token = req.cookies.token;
 
   if (!token) {
