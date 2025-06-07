@@ -7,6 +7,7 @@ import authRoute from "./routes/auth.route";
 import forumRoute from "./routes/forum.route";
 import postRoute from './routes/post.route';
 import promotionRoute from './routes/promotion.route';
+import periodeRoute from './routes/periode.route';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use('/auth', authRoute)
 app.use(forumRoute)
 app.use(postRoute)
 app.use(promotionRoute)
+app.use(periodeRoute)
 
 // Middleware de gestion d’erreurs (à ajouter éventuellement)
 // app.use(errorHandler);

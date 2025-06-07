@@ -46,6 +46,7 @@ model Periode {
   dateFin    DateTime
   idSemestre String
   semestre   Semestre @relation(fields: [idSemestre], references: [id])
+  lastOpening DateTime?
 
   forums Forum[]
 }
