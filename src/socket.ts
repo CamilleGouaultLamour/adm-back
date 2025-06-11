@@ -24,13 +24,14 @@ export function initSocket(server: HTTPServer) {
     });
 
     // Handle custom events
-    socket.on('new_post', (params: { newPost: Post; idSender: string }) => {
+    socket.on('new_post', (params: { newPost: Post; idSender: string, forumId: string }) => {
       console.log(
         `🟢 Nouveau post reçu de ${params.idSender} (socket: ${socket.id})`
       );
       io.emit('new_post_', {
         newPost: params.newPost,
         idSender: params.idSender,
+        forumId: params.forumId,
       });
     });
 
