@@ -1,11 +1,12 @@
 import { Server as HTTPServer } from 'http';
 import { Server as SocketIOServer, Socket } from 'socket.io';
 import { Post } from './data/post';
-import { vote } from './services/vote.service';
+import { VoteService } from './services/vote.service';
 import { Vote } from './data/vote';
 
 let io: SocketIOServer;
 let isFrozen = false;
+const voteService = new VoteService();
 
 export function initSocket(server: HTTPServer) {
   io = new SocketIOServer(server, {
@@ -37,7 +38,7 @@ export function initSocket(server: HTTPServer) {
       console.log(
         `🟢 Mise à jour du vote sur le post avec l'id ${params.postId} (socket: ${socket.id})`
       );
-      const result = await vote({
+      const result = await voteService.vote({
         postId: params.postId,
         vote: params.vote,
         previousVote: params.previousVote,

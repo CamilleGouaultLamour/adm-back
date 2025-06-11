@@ -1,10 +1,11 @@
 import { PrismaClient } from '@prisma/client';
+import { PrismaService } from './prisma.service';
 
 export class PostService {
   private prisma: PrismaClient;
 
   constructor() {
-    this.prisma = new PrismaClient();
+    this.prisma = PrismaService.getInstance();
   }
 
   // TODO: Lors de la création d'un Post, vérifie que la longueur maximale du contenu ne dépasse pas les 255 caractères
