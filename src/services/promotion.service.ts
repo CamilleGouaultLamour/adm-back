@@ -1,10 +1,11 @@
 import { PrismaClient } from '@prisma/client';
+import { PrismaService } from './prisma.service';
 
 export class PromotionService {
   private prisma: PrismaClient;
 
   constructor() {
-    this.prisma = new PrismaClient();
+    this.prisma = PrismaService.getInstance();
   }
 
   async findMany() {

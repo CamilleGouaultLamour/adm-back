@@ -1,12 +1,13 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { PrismaService } from './prisma.service';
 
 export class AuthService {
   private prisma: PrismaClient;
 
   constructor() {
-    this.prisma = new PrismaClient();
+    this.prisma = PrismaService.getInstance();
   }
 
   async login(password: string): Promise<string> {
@@ -22,7 +23,7 @@ export class AuthService {
     }
 
     return jwt.sign({ id: user.id, role: 'admin' }, process.env.JWT_SECRET!, {
-      expiresIn: '1h',
+      expiresIn: '3h',
     });
   }
 }
