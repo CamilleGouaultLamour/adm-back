@@ -8,8 +8,6 @@ export class PostService {
     this.prisma = PrismaService.getInstance();
   }
 
-  // TODO: Lors de la création d'un Post, vérifie que la longueur maximale du contenu ne dépasse pas les 255 caractères
-
   async findAllByIdForum(idForum: string) {
     return this.prisma.post.findMany({
       where: {
@@ -26,6 +24,14 @@ export class PostService {
         dateCreation: new Date(),
         nbUpvotes: 0,
         nbDownvotes: 0,
+      },
+    });
+  }
+
+    async deleteById(idPost: string) {
+    return this.prisma.post.delete({
+      where: {
+        id: idPost,
       },
     });
   }
