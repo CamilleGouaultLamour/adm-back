@@ -6,9 +6,10 @@ import { Vote } from './data/vote';
 import { PostService } from './services/post.service';
 
 let io: SocketIOServer;
-let isFrozen = false;
 const voteService = new VoteService();
 const postService = new PostService();
+
+const frozenStateByForumId: Record<string, boolean> = {};
 
 export function initSocket(server: HTTPServer) {
   io = new SocketIOServer(server, {
@@ -26,22 +27,27 @@ export function initSocket(server: HTTPServer) {
     });
 
     // Handle custom events
-    socket.on('new_post', (params: { newPost: Post; idSender: string, forumId: string }) => {
-      console.log(
-        `[socket:new_post] Nouveau post reçu de ${params.idSender} (socket: ${socket.id})`
-      );
-      io.emit('new_post_', {
-        newPost: params.newPost,
-        idSender: params.idSender,
-        forumId: params.forumId,
-      });
-    });
+    socket.on(
+      'new_post',
+      (params: { newPost: Post; idSender: string; forumId: string }) => {
+        console.log(
+          `🟢 Nouveau post reçu de ${params.idSender} (socket: ${socket.id})`
+        );
+        io.emit('new_post_', {
+          newPost: params.newPost,
+          idSender: params.idSender,
+          forumId: params.forumId,
+        });
+      }
+    );
 
     socket.on('delete_post', async (params: { postId: string }) => {
-      console.log(`[socket:delete_post] Suppression du post ${params.postId} (socket: ${socket.id})`);
+      console.log(
+        `[socket:delete_post] Suppression du post ${params.postId} (socket: ${socket.id})`
+      );
       await postService.deleteById(params.postId);
-        io.emit('delete_post_', {
-          postId: params.postId,
+      io.emit('delete_post_', {
+        postId: params.postId,
       });
     });
 
@@ -57,17 +63,29 @@ export function initSocket(server: HTTPServer) {
       io.emit('update_vote_', result);
     });
 
-    socket.on('getBlockState', () => {
-      console.log(`[socket:getBlockState] Client demande l'état du blocage : ${socket.id}`);
-      console.log(`Blocage actuel : ${isFrozen}`);
-      socket.emit('getBlockState_', { blocked: isFrozen });
+    socket.on('getBlockState', ({ forumId }) => {
+      const isFrozen = frozenStateByForumId[forumId] ?? false;
+      console.log(
+        `🔄 Client demande l'état du blocage pour forum ${forumId} : ${isFrozen}`
+      );
+      socket.emit('getBlockState_', { forumId, blocked: isFrozen });
     });
 
     socket.on(
       'toggleBlock',
-      (params: { sourcePage: string; idSender: string }) => {
-        isFrozen = !isFrozen;
-        io.emit('toggleBlock_', { ...params, blocked: isFrozen });
+      (params: { forumId: string; sourcePage: string; idSender: string }) => {
+        const current = frozenStateByForumId[params.forumId] ?? false;
+        const newState = !current;
+        frozenStateByForumId[params.forumId] = newState;
+
+        console.log(
+          `🛑 Blocage mis à jour pour forum ${params.forumId} : ${newState}`
+        );
+
+        io.emit('toggleBlock_', {
+          ...params,
+          blocked: newState,
+        });
       }
     );
   });
