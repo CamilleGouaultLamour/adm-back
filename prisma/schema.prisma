@@ -1,73 +1,73 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+  // This is your Prisma schema file,
+  // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+  // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+  // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
-generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "linux-arm64-openssl-3.0.x"]
-}
+  generator client {
+    provider      = "prisma-client-js"
+    binaryTargets = ["native", "linux-arm64-openssl-3.0.x"]
+  }
 
-datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
-}
+  datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+  }
 
-model Utilisateur {
-  id       String @id @default(uuid())
-  password String
+  model Utilisateur {
+    id       String @id @default(uuid())
+    password String
 
-  promotions Promotion[]
-}
+    promotions Promotion[]
+  }
 
-model Promotion {
-  id            String      @id @default(uuid())
-  nom           String
-  idUtilisateur String
-  utilisateur   Utilisateur @relation(fields: [idUtilisateur], references: [id])
+  model Promotion {
+    id            String      @id @default(uuid())
+    nom           String
+    idUtilisateur String
+    utilisateur   Utilisateur @relation(fields: [idUtilisateur], references: [id])
 
-  semestres Semestre[]
-}
+    semestres Semestre[]
+  }
 
-model Semestre {
-  id          String    @id @default(uuid())
-  numero      Int
-  idPromotion String
-  promotion   Promotion @relation(fields: [idPromotion], references: [id])
+  model Semestre {
+    id          String    @id @default(uuid())
+    numero      Int
+    idPromotion String
+    promotion   Promotion @relation(fields: [idPromotion], references: [id])
 
-  periodes Periode[]
-}
+    periodes Periode[]
+  }
 
-model Periode {
-  id         String   @id @default(uuid())
-  numero     Int
-  dateDebut  DateTime
-  dateFin    DateTime
-  idSemestre String
-  semestre   Semestre @relation(fields: [idSemestre], references: [id])
-  lastOpening DateTime?
+  model Periode {
+    id         String   @id @default(uuid())
+    numero     Int
+    dateDebut  DateTime
+    dateFin    DateTime
+    idSemestre String
+    semestre   Semestre @relation(fields: [idSemestre], references: [id])
+    lastOpening DateTime?
 
-  forums Forum[]
-}
+    forums Forum[]
+  }
 
-model Forum {
-  id               String  @id @default(uuid())
-  resume           String
-  nomUE            String
-  emailResponsable String
-  idPeriode        String
-  periode          Periode @relation(fields: [idPeriode], references: [id])
+  model Forum {
+    id               String  @id @default(uuid())
+    resume           String  @db.LongText
+    nomUE            String
+    emailResponsable String
+    idPeriode        String
+    periode          Periode @relation(fields: [idPeriode], references: [id])
 
-  posts Post[]
-}
+    posts Post[]
+  }
 
-model Post {
-  id           String   @id @default(uuid())
-  dateCreation DateTime
-  contenu      String @db.TinyText
-  nbUpvotes    Int
-  nbDownvotes  Int
-  idForum      String
-  forum        Forum    @relation(fields: [idForum], references: [id])
-}
+  model Post {
+    id           String   @id @default(uuid())
+    dateCreation DateTime
+    contenu      String @db.TinyText
+    nbUpvotes    Int
+    nbDownvotes  Int
+    idForum      String
+    forum        Forum    @relation(fields: [idForum], references: [id])
+  }

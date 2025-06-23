@@ -42,4 +42,34 @@ export class ForumService {
       data,
     });
   }
+
+  async getResumeById(idForum: string): Promise<string | null> {
+    const forum = await this.prisma.forum.findUnique({
+      where: { id: idForum },
+      select: { resume: true },
+    });
+
+    return forum?.resume ?? '';
+  }
+
+  async updateResume(idForum: string, resume: string) {
+    const existingForum = await this.prisma.forum.findUnique({
+      where: { id: idForum },
+    });
+
+    if (!existingForum) {
+      throw new Error('Forum not found');
+    }
+
+    return this.prisma.forum.update({
+      where: { id: idForum },
+      data: { resume },
+    });
+  }
+
+  async findForumById(idForum: string) {
+    return this.prisma.forum.findUnique({
+      where: { id: idForum }
+    });
+  }
 }
