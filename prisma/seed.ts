@@ -152,18 +152,9 @@ async function main() {
       });
 
       for (let periodeNum = 1; periodeNum <= 2; periodeNum++) {
-        const dateDebut = new Date(
-          2025,
-          (semestreNum - 1) * 2 + (periodeNum - 1),
-          1
-        );
-        const dateFin = new Date(2025, (semestreNum - 1) * 2 + periodeNum, 0);
-
         const periode = await prisma.periode.create({
           data: {
             numero: periodeNum,
-            dateDebut,
-            dateFin,
             idSemestre: semestre.id,
           },
         });

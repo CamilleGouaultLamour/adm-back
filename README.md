@@ -55,3 +55,27 @@ npx prisma generate
 ```
 
 ---
+
+# Créer et appliquer une migration à la base de données
+
+### 1. Créer une migration
+
+```sh
+# Entrée dans le conteneur
+docker exec -it adm-back bash
+
+# Migration
+npx prisma migrate dev --name nom_de_la_migration
+```
+
+La migration est normalement exécutée directement. Si ce n'est pas le cas, passez à l'étape suivante.
+
+### 2. Appliquer la migration
+
+```sh
+# Entrée dans le conteneur
+docker exec -it adm-back bash
+
+# Appliquer la migration
+npx prisma migrate generate
+```
