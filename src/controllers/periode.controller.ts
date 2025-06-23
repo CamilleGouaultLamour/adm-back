@@ -36,3 +36,20 @@ export const getRecentModifiedPeriodesController = async (
     res.status(500).json({ error: 'Erreur serveur' });
   }
 };
+
+export const getPeriodesById = async (req: Request, res: Response) => {
+  try {
+    const idPeriode = req.params.id;
+    const periodeService = new PeriodeService();
+    const periode = await periodeService.getPeriodeById(idPeriode);
+
+    if (!periode) {
+      res.status(404).json({ error: 'Période non trouvée' });
+    }
+
+    res.status(200).json(periode);
+  } catch (error) {
+    console.error('Erreur lors de la récupération de la période :', error);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+};

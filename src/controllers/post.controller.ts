@@ -41,3 +41,21 @@ export const handleCreatePost = async (
     res.status(500).json({ message: 'Internal server error' });
   }
 };
+
+export const getTopLikedPostsByForumId = async (req: Request, res: Response) =>  {
+  const postService = new PostService();
+
+  try {
+    const { idForum } = req.params;
+
+    if (!idForum) {
+      res.status(400).json({ message: 'Forum ID is required' });
+    }
+
+    const topPosts = await postService.getTopLikedPosts(idForum);
+    res.status(200).json(topPosts);
+  } catch (error) {
+    console.error('Error fetching top liked posts:', error);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};

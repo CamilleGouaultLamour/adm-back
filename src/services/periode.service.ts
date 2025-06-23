@@ -45,4 +45,25 @@ export class PeriodeService {
       },
     });
   }
+
+  async getPeriodeById(idPeriode: string) {
+    return await this.prisma.periode.findUnique({
+      where: { id : idPeriode },
+      select: {
+        id: true,
+        numero: true,
+        lastOpening: true,
+        semestre: {
+          select: {
+            numero: true,
+            promotion: {
+              select: {
+                nom: true,
+              },
+            },
+          },
+        },
+      },
+    });
+  }
 }

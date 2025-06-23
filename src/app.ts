@@ -8,14 +8,15 @@ import forumRoute from './routes/forum.route';
 import postRoute from './routes/post.route';
 import promotionRoute from './routes/promotion.route';
 import periodeRoute from './routes/periode.route';
+import iaRoutes from './routes/ia.route';
 
 const app = express();
 
 // Middleware globaux
 app.use(
   cors({
-    origin: 'http://localhost:3000', // adresse précise de ton front
-    credentials: true, // autorise les cookies cross-origin
+    origin: 'http://localhost:3000',
+    credentials: true, 
   })
 );
 app.use(morgan('dev'));
@@ -28,6 +29,7 @@ app.use(forumRoute);
 app.use(postRoute);
 app.use(promotionRoute);
 app.use(periodeRoute);
+app.use(iaRoutes);
 
 // Middleware de gestion d’erreurs (à ajouter éventuellement)
 // app.use(errorHandler);

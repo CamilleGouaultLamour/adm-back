@@ -43,4 +43,19 @@ export class PostService {
       },
     });
   }
+
+  async getTopLikedPosts(idForum: string, limit = 5) {
+    return this.prisma.post.findMany({
+      where: { idForum },
+      orderBy: { nbUpvotes: 'desc' },
+      take: limit,
+      select: {
+        id: true,
+        contenu: true,
+        nbUpvotes: true,
+        nbDownvotes: true,
+        dateCreation: true,
+      },
+    });
+  }
 }

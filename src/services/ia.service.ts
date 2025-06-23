@@ -1,0 +1,56 @@
+// services/ia.service.ts
+import axios from 'axios';
+
+export class IAService {
+  private readonly apiUrl = process.env.OPENROUTER_API_URL;
+  private readonly apiKey = process.env.OPENROUTER_API_KEY;
+
+  async generateSummaryFromIA(messages: string[]): Promise<string> {
+    if (!this.apiKey) {
+      throw new Error('Clé API manquante dans les variables d’environnement');
+    }
+
+    if (!this.apiUrl) {
+      throw new Error('URL de l’API manquante dans les variables d’environnement');
+    }
+
+    const systemPrompt = `Tu es un enseignant rédigeant une synthèse des retours d'étudiants sur une Unité d'Enseignement (UE), à partir de leurs messages les plus aimés.
+
+En te basant uniquement sur ces messages, rédige un court paragraphe synthétique destiné aux enseignants responsables de l’UE.
+
+Le résumé doit :
+– Être neutre, poli, et professionnel.
+– Utiliser un ton impersonnel adapté à un échange entre collègues.
+– Faire ressortir clairement les points positifs et les critiques (même implicites).
+– Comporter uniquement le contenu du résumé, sans introduction ni conclusion.
+– Être rédigé sous forme de quelques phrases, en un seul paragraphe.
+
+Exemples de formulation attendue :
+– "Les étudiants ont particulièrement apprécié..."
+– "Des remarques ont été formulées concernant..."
+– "Il a été suggéré de..."
+
+Ne mentionne pas que ce sont des messages ni que ce résumé est généré automatiquement. Rédige le texte comme s’il était écrit par un professeur.
+
+Utilise un niveau de français soutenu, fluide et clair, sans expressions familières.`;
+
+    const joinedMessages = messages.join('\n\n• ');
+    const prompt = `${systemPrompt}\n\nMessages à résumer :\n\n• ${joinedMessages}`;
+
+    const response = await axios.post(
+      this.apiUrl,
+      {
+        model: 'deepseek/deepseek-chat-v3-0324:free',
+        messages: [{ role: 'user', content: prompt }],
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+
+    return response.data.choices[0].message.content;
+  }
+}
