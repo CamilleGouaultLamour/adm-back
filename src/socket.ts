@@ -51,16 +51,23 @@ export function initSocket(server: HTTPServer) {
       });
     });
 
-    socket.on('update_vote', async (params: Vote) => {
+    socket.on('update_vote', async (params: Vote & { voterId: string }) => {
       console.log(
-        `[socket:update_vote] Mise à jour du vote sur le post avec l'id ${params.postId} (socket: ${socket.id})`
+        `[socket:update_vote] Tentative de vote sur le post ${params.postId} par ${params.voterId} (socket: ${socket.id})`
       );
-      const result = await voteService.vote({
-        postId: params.postId,
-        vote: params.vote,
-        previousVote: params.previousVote,
-      });
-      io.emit('update_vote_', result);
+
+      const result = await voteService.checkVote(
+        {
+          postId: params.postId,
+          vote: params.vote,
+          previousVote: params.previousVote,
+        },
+        params.voterId
+      );
+
+      if (result) {
+        io.emit('update_vote_', result);
+      }
     });
 
     socket.on('getBlockState', ({ forumId }) => {
