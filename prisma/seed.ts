@@ -156,6 +156,7 @@ async function main() {
           data: {
             numero: periodeNum,
             idSemestre: semestre.id,
+            lastOpening: null,
           },
         });
 
