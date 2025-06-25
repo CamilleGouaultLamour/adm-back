@@ -49,13 +49,6 @@ export class PostService {
       where: { idForum },
       orderBy: { nbUpvotes: 'desc' },
       take: limit,
-      select: {
-        id: true,
-        contenu: true,
-        nbUpvotes: true,
-        nbDownvotes: true,
-        dateCreation: true,
-      },
     });
   }
   async togglePostSelection(postId: string) {
@@ -74,4 +67,13 @@ export class PostService {
 
     return updated;
   }
+
+  async getSelectedPostsByForumId(idForum: string) {
+  return this.prisma.post.findMany({
+    where: {
+      idForum,
+      isSelected: true,
+    },
+  });
+}
 }
