@@ -68,4 +68,5 @@ model Post {
   nbDownvotes  Int
   idForum      String
   forum        Forum    @relation(fields: [idForum], references: [id])
+  isSelected   Boolean  @default(false)
 }

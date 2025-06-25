@@ -51,6 +51,20 @@ export function initSocket(server: HTTPServer) {
       });
     });
 
+    socket.on('select_post', async ({ postId }: { postId: string }) => {
+      console.log(`[socket:select_post] Toggle sélection du post ${postId}`);
+      try {
+        const updatedPost = await postService.togglePostSelection(postId);
+
+        io.emit('select_post_', {
+          id: updatedPost.id,
+          isSelected: updatedPost.isSelected,
+        });
+      } catch (error) {
+        console.error(`❌ Erreur lors du toggle de sélection :`, error);
+      }
+    });
+
     socket.on('update_vote', async (params: Vote & { voterId: string }) => {
       console.log(
         `[socket:update_vote] Tentative de vote sur le post ${params.postId} par ${params.voterId} (socket: ${socket.id})`

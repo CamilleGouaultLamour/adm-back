@@ -28,7 +28,7 @@ export class PostService {
     });
   }
 
-    async deleteById(idPost: string) {
+  async deleteById(idPost: string) {
     return this.prisma.post.delete({
       where: {
         id: idPost,
@@ -57,5 +57,21 @@ export class PostService {
         dateCreation: true,
       },
     });
+  }
+  async togglePostSelection(postId: string) {
+    const post = await this.prisma.post.findUnique({
+      where: { id: postId },
+    });
+
+    if (!post) {
+      throw new Error('Post not found');
+    }
+
+    const updated = await this.prisma.post.update({
+      where: { id: postId },
+      data: { isSelected: !post.isSelected },
+    });
+
+    return updated;
   }
 }
