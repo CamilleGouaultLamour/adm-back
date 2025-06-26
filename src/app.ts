@@ -3,6 +3,8 @@ import cors from 'cors';
 import express from 'express';
 import morgan from 'morgan';
 
+import { swaggerSpec, swaggerUi } from './swagger';
+
 import authRoute from './routes/auth.route';
 import forumRoute from './routes/forum.route';
 import postRoute from './routes/post.route';
@@ -16,14 +18,15 @@ const app = express();
 app.use(
   cors({
     origin: 'http://localhost:3000',
-    credentials: true, 
+    credentials: true,
   })
 );
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(cookieParser());
 
-// Exemple de montage de routes
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 app.use('/auth', authRoute);
 app.use(forumRoute);
 app.use(postRoute);
