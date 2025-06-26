@@ -36,14 +36,12 @@ describe('PostService', () => {
   });
 
   it('doit créer un post', async () => {
-    const date = new Date();
-
     (
       postService['prisma'].post.create as unknown as jest.Mock
     ).mockResolvedValue({
       id: '1',
       contenu: 'Hello',
-      dateCreation: date,
+      dateCreation: new Date(),
       idForum: '1',
       idUtilisateur: '10',
       nbUpvotes: 0,
@@ -55,7 +53,7 @@ describe('PostService', () => {
     expect(postService['prisma'].post.create).toHaveBeenCalledWith({
       data: {
         contenu: 'Hello',
-        dateCreation: date,
+        dateCreation: expect.any(Date),
         idForum: '1',
         nbDownvotes: 0,
         nbUpvotes: 0,

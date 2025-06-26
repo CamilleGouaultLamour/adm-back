@@ -79,3 +79,9 @@ docker exec -it adm-back bash
 # Appliquer la migration
 npx prisma migrate generate
 ```
+
+# Lancer les tests
+
+```sh
+npm run test
+```

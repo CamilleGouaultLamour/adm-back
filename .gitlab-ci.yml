@@ -1,0 +1,26 @@
+stages:
+  - test
+
+variables:
+  NODE_ENV: test
+  CI: true
+
+run_test:
+  image: node:18
+  stage: test
+  before_script:
+    - npm ci
+  script:
+    - npm run test
+  artifacts:
+    when: always
+    reports:
+      junit: junit-report.xml
+    paths:
+      - junit-report.xml
+
+test_main:
+  extends: run_test
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
