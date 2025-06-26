@@ -10,12 +10,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
     const token = await authService.login(password);
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-    });
-    res.status(200).json({ message: 'Authentification réussie' });
+    res.status(200).json({ message: 'Authentification réussie', token: token });
   } catch (error: any) {
     const message = error.message || 'Erreur serveur';
     const code =

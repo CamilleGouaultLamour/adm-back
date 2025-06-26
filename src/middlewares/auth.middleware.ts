@@ -12,7 +12,11 @@ export function authenticateJWT(
   res: Response,
   next: NextFunction
 ) {
-  const token = req.cookies.token;
+  const authHeader = req.headers.authorization;
+  const token =
+    authHeader && authHeader.startsWith('Bearer ')
+      ? authHeader.slice(7)
+      : authHeader;
 
   if (!token) {
     res.status(401).json({ message: 'Non authentifié' });

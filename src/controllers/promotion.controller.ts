@@ -48,7 +48,6 @@ export const addManyWithSemestresAndPeriodes = async (
 export const deleteOneById = async (req: Request, res: Response) => {
   const promotionService = new PromotionService();
   const { id } = req.params;
-  console.log(id);
 
   if (!id) {
     res.status(400).json({ message: 'Invalid promotion ID' });
