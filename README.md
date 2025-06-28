@@ -170,3 +170,10 @@ npm run test
 - [Node.js](https://nodejs.org/en/)
 - [Docker Compose](https://docs.docker.com/compose/)
 - [OpenRouter](https://openrouter.ai/)
+
+---
+🧱 Développé par :
+- BAYCHE Baptiste
+- GOUAULT--LAMOUR Camille
+- LE NY Liam
+- MALIVET Ervan
