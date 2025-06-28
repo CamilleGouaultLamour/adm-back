@@ -106,11 +106,17 @@ const contenusPosts = [
 
 const prisma = new PrismaClient();
 
-async function main() {
+async function main(password: string) {
+
+  const bcrypt = require('bcrypt');
+  const prisma = new PrismaClient();
+
+  const hash = await bcrypt.hash(password, 10);
+
   // Créer un utilisateur
   const utilisateur = await prisma.utilisateur.create({
     data: {
-      password: '123456',
+      password: hash,
     },
   });
 
@@ -194,7 +200,7 @@ async function main() {
   console.log('✅ Données de test insérées avec succès !');
 }
 
-main()
+main(process.argv[2])
   .catch((e) => {
     console.error('❌ Erreur lors du seed :', e);
     process.exit(1);
