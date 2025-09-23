@@ -51,7 +51,7 @@ Utilise un niveau de français soutenu, fluide et clair, sans expressions famili
     const response = await axios.post(
       this.apiUrl,
       {
-        model: 'deepseek/deepseek-chat-v3-0324:free',
+        model: 'x-ai/grok-4-fast:free',
         messages: [{ role: 'user', content: prompt }],
       },
       {
