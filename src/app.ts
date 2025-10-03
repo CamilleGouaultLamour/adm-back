@@ -14,6 +14,9 @@ import iaRoutes from './routes/ia.route';
 
 const app = express();
 
+// Autorise l'utilisation d'un proxy (ex: nginx) pour que les middlewares de sécurité détectent la bonne IP
+app.set('trust proxy', 1);
+
 // Middleware globaux
 app.use(
   cors({
@@ -34,7 +37,5 @@ app.use(promotionRoute);
 app.use(periodeRoute);
 app.use(iaRoutes);
 
-// Middleware de gestion d’erreurs (à ajouter éventuellement)
-// app.use(errorHandler);
 
 export default app;

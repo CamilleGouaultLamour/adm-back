@@ -57,7 +57,7 @@ export function initSocket(server: HTTPServer) {
         const updatedPost = await postService.togglePostSelection(postId);
 
         io.emit('select_post_', {
-          id: updatedPost.id,
+          postId: updatedPost.id,
           isSelected: updatedPost.isSelected,
         });
       } catch (error) {
