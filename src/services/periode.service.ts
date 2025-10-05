@@ -48,7 +48,7 @@ export class PeriodeService {
 
   async getPeriodeById(idPeriode: string) {
     return await this.prisma.periode.findUnique({
-      where: { id : idPeriode },
+      where: { id: idPeriode },
       select: {
         id: true,
         numero: true,

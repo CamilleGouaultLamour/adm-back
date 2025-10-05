@@ -107,9 +107,15 @@ const contenusPosts = [
 const prisma = new PrismaClient();
 
 async function main(password: string) {
-
   const bcrypt = require('bcrypt');
   const prisma = new PrismaClient();
+
+  await prisma.post.deleteMany();
+  await prisma.forum.deleteMany();
+  await prisma.periode.deleteMany();
+  await prisma.semestre.deleteMany();
+  await prisma.promotion.deleteMany();
+  await prisma.utilisateur.deleteMany();
 
   const hash = await bcrypt.hash(password, 10);
 

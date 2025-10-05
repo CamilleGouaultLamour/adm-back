@@ -11,12 +11,10 @@ export const updateOpeningDate = async (req: Request, res: Response) => {
     res.status(200).json(updatedPeriode);
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({
-        error:
-          "Erreur lors de la mise à jour de la date d'ouverture de la période.",
-      });
+    res.status(500).json({
+      error:
+        "Erreur lors de la mise à jour de la date d'ouverture de la période.",
+    });
   }
 };
 

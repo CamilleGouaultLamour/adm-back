@@ -19,7 +19,12 @@ export function authenticateJWT(
       : authHeader;
 
   if (!token) {
-    res.status(401).json({ message: 'Non authentifié' });
+    res
+      .status(401)
+      .json({
+        message:
+          'Il faut fournir un token valide pour effectuer cette requête.',
+      });
     return;
   }
 

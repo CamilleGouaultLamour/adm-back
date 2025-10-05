@@ -76,7 +76,6 @@ export const getResume = async (req: Request, res: Response) => {
     const resume = await forumService.getResumeById(id);
 
     res.status(200).json({ resume });
-
   } catch (error) {
     console.error('Error retrieving summary:', error);
     res.status(500).json({ message: 'Internal server error' });
@@ -94,15 +93,16 @@ export const updateResume = async (req: Request, res: Response) => {
 
   try {
     const updated = await forumService.updateResume(id, resume);
-    res.status(200).json({ message: 'Summary updated successfully', forum: updated });
+    res
+      .status(200)
+      .json({ message: 'Summary updated successfully', forum: updated });
   } catch (error) {
     console.error('Error updating summary:', error);
-     res.status(500).json({ message: 'Internal server error' });
+    res.status(500).json({ message: 'Internal server error' });
   }
 };
 
-
-export const findForumById = async (req: Request, res: Response) =>  {
+export const findForumById = async (req: Request, res: Response) => {
   const forumService = new ForumService();
   const { id } = req.params;
 
@@ -116,4 +116,4 @@ export const findForumById = async (req: Request, res: Response) =>  {
     console.error('Error fetching forum by ID:', error);
     res.status(500).json({ message: 'Internal server error' });
   }
-}
+};

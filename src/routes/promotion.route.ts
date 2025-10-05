@@ -5,12 +5,17 @@ import {
   deleteOneById,
   updateOneById,
 } from '../controllers/promotion.controller';
+import { authenticateJWT } from '../middlewares/auth.middleware';
 
 const router = Router();
 
-router.get('/promotions', findMany);
-router.post('/promotions', addManyWithSemestresAndPeriodes);
-router.delete('/promotions/:id', deleteOneById);
-router.put('/promotions/:id', updateOneById);
+/**
+ * Protected routes (authentication required)
+ */
+
+router.get('/promotions', authenticateJWT, findMany);
+router.post('/promotions', authenticateJWT, addManyWithSemestresAndPeriodes);
+router.delete('/promotions/:id', authenticateJWT, deleteOneById);
+router.put('/promotions/:id', authenticateJWT, updateOneById);
 
 export default router;
