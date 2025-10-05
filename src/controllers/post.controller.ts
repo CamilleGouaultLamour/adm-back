@@ -42,7 +42,10 @@ export const handleCreatePost = async (
   }
 };
 
-export const getTopLikedPostsByForumId = async (req: Request, res: Response) =>  {
+export const getTopLikedPostsByForumId = async (
+  req: Request,
+  res: Response
+) => {
   const postService = new PostService();
 
   try {

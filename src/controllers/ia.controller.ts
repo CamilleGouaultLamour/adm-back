@@ -11,6 +11,8 @@ export const generateSummary = async (req: Request, res: Response) => {
     res.status(200).json({ summary });
   } catch (error) {
     console.error('Erreur lors de la génération du résumé IA :', error);
-    res.status(500).json({ message: 'Erreur serveur pendant la génération du résumé IA' });
+    res
+      .status(500)
+      .json({ message: 'Erreur serveur pendant la génération du résumé IA' });
   }
 };

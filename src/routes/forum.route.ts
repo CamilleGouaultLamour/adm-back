@@ -8,15 +8,24 @@ import {
   updateResume,
   findForumById,
 } from '../controllers/forum.controller';
+import { authenticateJWT } from '../middlewares/auth.middleware';
 
 const router = Router();
 
-router.get('/forums', findAll);
+/**
+ * Public routes (no authentication required)
+ */
+
 router.get('/forums/:id', findForumById);
 router.get('/forums/periodes/:id', findAllByIdPeriode);
-router.delete('/forums/:id', deleteById);
-router.post('/forums', addMany);
 router.get('/forums/:id/resume', getResume);
-router.post('/forums/:id/resume', updateResume);
+
+/**
+ * Protected routes (authentication required)
+ */
+router.get('/forums', authenticateJWT, findAll);
+router.delete('/forums/:id', authenticateJWT, deleteById);
+router.post('/forums', authenticateJWT, addMany);
+router.post('/forums/:id/resume', authenticateJWT, updateResume);
 
 export default router;

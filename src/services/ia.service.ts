@@ -12,18 +12,22 @@ export class IAService {
     }
 
     if (!this.apiUrl) {
-      throw new Error('URL de l’API manquante dans les variables d’environnement');
+      throw new Error(
+        'URL de l’API manquante dans les variables d’environnement'
+      );
     }
 
     let posts = await this.postService.getSelectedPostsByForumId(idForum);
     console.log(`Nombre de posts sélectionnés : ${posts.length}`);
     if (!posts || posts.length === 0) {
-      console.log('Aucun post sélectionné, récupération des posts les plus aimés...');
+      console.log(
+        'Aucun post sélectionné, récupération des posts les plus aimés...'
+      );
       posts = await this.postService.getTopLikedPosts(idForum);
     }
 
     if (!posts || posts.length === 0) {
-      throw new Error("Aucun post disponible pour générer le résumé.");
+      throw new Error('Aucun post disponible pour générer le résumé.');
     }
 
     const systemPrompt = `Tu es un enseignant rédigeant une synthèse des retours d'étudiants sur une Unité d'Enseignement (UE), à partir de leurs messages les plus aimés.
@@ -46,7 +50,7 @@ Ne mentionne pas que ce sont des messages ni que ce résumé est généré autom
 
 Utilise un niveau de français soutenu, fluide et clair, sans expressions familières.`;
 
-    const joinedMessages = posts.map(msg => `• ${msg.contenu}`).join('\n\n');
+    const joinedMessages = posts.map((msg) => `• ${msg.contenu}`).join('\n\n');
     const prompt = `${systemPrompt}\n\nMessages à résumer :\n\n• ${joinedMessages}`;
     const response = await axios.post(
       this.apiUrl,

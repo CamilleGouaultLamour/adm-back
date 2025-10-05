@@ -60,20 +60,18 @@ export class PostService {
       throw new Error('Post not found');
     }
 
-    const updated = await this.prisma.post.update({
+    return await this.prisma.post.update({
       where: { id: postId },
       data: { isSelected: !post.isSelected },
     });
-
-    return updated;
   }
 
   async getSelectedPostsByForumId(idForum: string) {
-  return this.prisma.post.findMany({
-    where: {
-      idForum,
-      isSelected: true,
-    },
-  });
-}
+    return this.prisma.post.findMany({
+      where: {
+        idForum,
+        isSelected: true,
+      },
+    });
+  }
 }

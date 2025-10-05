@@ -69,7 +69,7 @@ export class ForumService {
 
   async findForumById(idForum: string) {
     return this.prisma.forum.findUnique({
-      where: { id: idForum }
+      where: { id: idForum },
     });
   }
 }
